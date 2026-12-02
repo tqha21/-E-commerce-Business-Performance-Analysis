@@ -12,7 +12,8 @@ __pycache__/
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 
-# Raw & large data files (do not push raw Kaggle CSVs to GitHub)
+# Raw & large data files (do not push raw Kaggle CSVs or archives to GitHub)
+*.zip
 data/raw/*.csv
 data/cleaned/*.csv
 data/processed/*.csv
