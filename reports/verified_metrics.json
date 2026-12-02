@@ -1,0 +1,45 @@
+{
+  "total_orders": 99441,
+  "delivered_orders": 96478,
+  "canceled_orders": 625,
+  "cancellation_rate_pct": 0.63,
+  "unique_customers_delivered": 93358,
+  "repeat_customers": 2801,
+  "repeat_purchase_rate_pct": 3.0,
+  "total_gmv_brl": 13221498.11,
+  "total_freight_brl": 2198275.64,
+  "aov_brl": 137.04,
+  "freight_to_gmv_pct": 16.63,
+  "avg_delivery_days": 12.56,
+  "median_delivery_days": 10.22,
+  "late_delivery_rate_pct": 6.77,
+  "ontime_delivery_rate_pct": 93.23,
+  "avg_review_score_all": 4.09,
+  "avg_review_ontime": 4.29,
+  "avg_review_late": 2.27,
+  "neg_review_ontime_pct": 9.28,
+  "neg_review_late_pct": 62.41,
+  "mann_whitney_p_value": 0.0,
+  "total_categories": 74,
+  "pareto_80_categories_count": 18,
+  "top3_categories": [
+    {
+      "category": "health_beauty",
+      "gmv": 1233131.72
+    },
+    {
+      "category": "watches_gifts",
+      "gmv": 1166176.98
+    },
+    {
+      "category": "bed_bath_table",
+      "gmv": 1023434.76
+    }
+  ],
+  "top_payment_type": "credit_card",
+  "top_payment_share_pct": 78.34,
+  "top_gmv_state": "SP",
+  "top_gmv_state_share_pct": 38.32,
+  "highest_late_state": "AL",
+  "highest_late_state_pct": 21.41
+}

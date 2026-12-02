@@ -1,0 +1,10 @@
+table_name,file_name,file_size_mb,rows,columns
+orders,olist_orders_dataset.csv,16.84,99441,8
+order_items,olist_order_items_dataset.csv,14.72,112650,7
+customers,olist_customers_dataset.csv,8.62,99441,5
+products,olist_products_dataset.csv,2.27,32951,9
+order_payments,olist_order_payments_dataset.csv,5.51,103886,5
+order_reviews,olist_order_reviews_dataset.csv,13.78,99224,7
+sellers,olist_sellers_dataset.csv,0.17,3095,4
+geolocation,olist_geolocation_dataset.csv,58.44,1000163,5
+category_translation,product_category_name_translation.csv,0.0,71,2

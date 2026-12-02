@@ -1,0 +1,12 @@
+rule_id,table,rule_name,expected,actual,failed_records,severity,status
+DQ-01,orders,Unique order_id,0 duplicates,0 duplicates,0,HIGH,PASS
+DQ-02,order_items,"Unique (order_id, order_item_id)",0 duplicates,0 duplicates,0,HIGH,PASS
+DQ-03,customers,Unique customer_id,0 duplicates,0 duplicates,0,HIGH,PASS
+DQ-04,products,Unique product_id,0 duplicates,0 duplicates,0,HIGH,PASS
+DQ-05,sellers,Unique seller_id,0 duplicates,0 duplicates,0,HIGH,PASS
+DQ-06,orders,FK customer_id exists in customers,0 orphans,0 orphans,0,HIGH,PASS
+DQ-07,order_items,FK order_id exists in orders,0 orphans,0 orphans,0,HIGH,PASS
+DQ-08,order_items,FK product_id exists in products,0 orphans,0 orphans,0,HIGH,PASS
+DQ-09,order_items,FK seller_id exists in sellers,0 orphans,0 orphans,0,HIGH,PASS
+DQ-10,order_items,Total price preservation (Raw vs Cleaned),"13,591,643.70","13,591,643.70 (diff=0.0)",0,MEDIUM,PASS
+DQ-11,order_reviews,"Review score in [1, 5]",0 invalid,0 invalid,0,HIGH,PASS

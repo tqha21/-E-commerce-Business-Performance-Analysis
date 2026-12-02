@@ -1,0 +1,8 @@
+table,column,issue,rule,action,rows_before,rows_after,rows_affected,reason
+orders,timestamp_columns,String timestamps,Convert to datetime64,Parsed ISO timestamps; preserved NULLs for non-delivered orders,99441,99441,0,NULL delivery dates are expected for canceled/in-transit orders
+order_items,"price, freight_value",Negative monetary values,price >= 0 AND freight_value >= 0,Quarantined invalid rows to rejected/,112650,112650,0,Negative item price or freight is invalid
+customers,customer_zip_code_prefix,Leading zero loss,5-char string zfill,Normalized zip prefix and standardized city/state casing,99441,99441,0,Preserve leading zeros for Brazilian zip codes
+products,product_category_name,Portuguese / Missing categories,"Left join translation, fallback to 'unknown'",Merged English names; kept NULL dimensions,32951,32951,610,Preserve product records even when category or physical dimensions are missing
+order_payments,payment_value,Negative payment values,payment_value >= 0,Quarantined negative payments to rejected/,103886,103886,0,Negative payment value is invalid
+order_reviews,review_score,"Score outside [1, 5]",review_score BETWEEN 1 AND 5,Validated score range; preserved duplicate review_ids if multi-order,99224,99224,0,Olist reviews can share a review_id across orders; do not blindly deduplicate by review_id
+geolocation,all_columns,Exact duplicate rows,Drop exact duplicates,Removed exact duplicate coordinate rows,1000163,738332,261831,Geolocation has heavy exact-row duplication in raw CSV

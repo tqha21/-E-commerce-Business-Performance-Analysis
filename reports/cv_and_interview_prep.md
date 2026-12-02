@@ -1,6 +1,6 @@
 # CV & INTERVIEW PREPARATION (DATA ANALYST INTERN / JUNIOR)
 
-> **Lưu ý trung thực:** Các chỗ đánh dấu `[X]` bên dưới sẽ được điền bằng **số liệu thực tế đã kiểm chứng** ngay sau khi bạn tải 9 file CSV Olist và chạy `python -m src.run_pipeline` + các file `sql/07..14`. Tuyệt đối không tự bịa số liệu vào CV.
+> Toàn bộ số liệu dưới đây đã được **kiểm chứng trực tiếp** từ 9 file CSV Olist qua `src/run_pipeline.py` và `src/analyze_and_plot.py`.
 
 ---
 
@@ -8,37 +8,37 @@
 
 ### Phiên bản Tiếng Anh (Khuyên dùng cho CV IT/DA)
 **E-commerce Business Performance Analysis (End-to-End BI Project)** | *Python, MySQL, Power BI, DAX, Excel*  
-- Built an end-to-end analytics pipeline processing ~100K e-commerce orders across 9 relational tables (`Pandas`, `SQLAlchemy`, `PyMySQL`), enforcing schema validation, cleaning audit logs, and idempotent loading into **MySQL 8.x** (Staging & 3NF Core).
-- Designed a **Star Schema** data model and standardized **KPI Dictionary** (separating GMV, Freight, and Payment Value) to prevent fan-out double counting across multi-item, multi-payment, and multi-review orders.
-- Wrote 15+ analytical SQL scripts using CTEs and Window Functions (`RANK`, `LAG`, `NTILE`, `SUM OVER`) for MoM growth, Pareto ABC category analysis, **RFM segmentation**, and **Cohort retention**.
-- Developed a 4-page **Power BI Dashboard** (Executive, Sales & Product, Customer Analytics, Logistics & CSAT) with custom **DAX** measures and cross-tool KPI reconciliation across Python, MySQL, Excel, and Power BI.
+- Built an end-to-end analytics pipeline processing **99,441 e-commerce orders** across 9 relational tables (`Pandas`, `SQLAlchemy`, `PyMySQL`), passing **11/11 data quality checks**, removing 261K duplicate geolocation rows, and preserving 100% of raw GMV (`13.59M BRL`).
+- Designed a **Star Schema** data model and standardized **KPI Dictionary** (separating **13.22M BRL** delivered GMV, **2.20M BRL** freight, and payment value) to prevent fan-out double counting across multi-item and multi-review orders.
+- Conducted SQL & Python EDA revealing that **18 of 74 categories** drive **80% of GMV**, **credit cards** account for **78.34%** of payment value, and repeat purchase rate stands at **3.00%** across **93,358** unique customers.
+- Quantified logistics impact on CSAT using calendar-day delivery logic: late orders (**6.77%**) averaged **2.27/5.0** review score (**62.41%** 1–2 star rate) vs. **4.29/5.0** (**9.28%**) for on-time deliveries (Mann-Whitney U, $p < 0.0001$).
 
 ### Phiên bản Tiếng Việt
 **Phân tích Hiệu quả Kinh doanh & Vận hành Thương mại Điện tử (End-to-End)** | *Python, MySQL, Power BI, DAX, Excel*  
-- Xây dựng pipeline ETL bằng Python (`Pandas`, `SQLAlchemy`) xử lý 9 bảng dữ liệu (~100.000 đơn hàng), ghi nhận Cleaning Log, kiểm chứng Data Quality và nạp dữ liệu tự động vào **MySQL 8.x**.
-- Thiết kế mô hình **Star Schema** và bộ **KPI Dictionary** chuẩn hóa (tách biệt GMV, Phí vận chuyển, Giá trị thanh toán), kiểm soát chặt Data Grain để tránh tính trùng doanh thu khi JOIN.
-- Triển khai phân tích SQL nâng cao (CTE, Window Functions) cho tăng trưởng MoM, phân tích Pareto, phân khúc **RFM** và **Cohort Retention**.
-- Xây dựng **Power BI Dashboard 4 trang** phục vụ 7 nhóm Stakeholder và đối chiếu khớp số liệu chéo giữa Python, MySQL, Excel và Power BI.
+- Xây dựng pipeline ETL bằng Python (`Pandas`, `SQLAlchemy`) xử lý **99.441 đơn hàng** qua 9 bảng dữ liệu, đạt **11/11 tiêu chí Data Quality**, loại bỏ 261.831 dòng tọa độ trùng lặp và bảo toàn 100% giá trị hàng hóa gốc.
+- Thiết kế mô hình **Star Schema** và bộ **KPI Dictionary** chuẩn hóa (tách biệt **13,22 triệu BRL** GMV giao thành công và **2,20 triệu BRL** phí vận chuyển), kiểm soát Data Grain tránh tính trùng doanh thu khi JOIN.
+- Phân tích SQL & Python chỉ ra **18/74 danh mục** đóng góp **80% GMV**, tỷ lệ khách quay lại chỉ đạt **3,00%** trên **93.358** khách hàng duy nhất, và thẻ tín dụng chiếm **78,34%** tổng giá trị thanh toán.
+- Chứng minh tác động của giao trễ (**6,77%**): đơn trễ có điểm đánh giá trung bình tụt xuống **2,27/5,0** (**62,41%** đánh giá 1–2 sao) so với **4,29/5,0** (**9,28%**) của đơn đúng hạn ($p < 0,0001$).
 
 ---
 
 ## 2. Bài giới thiệu dự án khi phỏng vấn (30 giây & 1 phút)
 
 - **Bản 30 giây:**
-  *"Em xây dựng một dự án phân tích hiệu quả kinh doanh thương mại điện tử trên bộ dữ liệu công khai của Olist gồm 9 bảng, gần 100.000 đơn hàng. Em không chỉ vẽ biểu đồ từ CSV mà xây dựng trọn vẹn luồng từ làm sạch bằng Python, thiết kế CSDL MySQL, viết SQL phân tích RFM/Cohort đến mô hình Star Schema và Dashboard 4 trang trên Power BI, có đối chiếu chéo số liệu giữa 4 công cụ để đảm bảo không sai lệch KPI."*
+  *"Em xây dựng một dự án phân tích hiệu quả kinh doanh thương mại điện tử trên bộ dữ liệu Olist gồm 9 bảng, 99.441 đơn hàng. Em xử lý trọn vẹn luồng từ làm sạch bằng Python (đạt 11/11 kiểm thử chất lượng), thiết kế CSDL MySQL, phân tích SQL/EDA đến Star Schema và Dashboard Power BI. Kết quả nổi bật nhất em tìm ra là dù tỷ lệ giao trễ chỉ 6,77%, điểm đánh giá trung bình của đơn trễ tụt từ 4,29 xuống 2,27 sao và tỷ lệ đánh giá tiêu cực tăng từ 9,28% lên 62,41%."*
 
 - **Bản 1 phút (Nhấn mạnh tư duy kỹ thuật + nghiệp vụ):**
-  *"Trong dự án này, em đóng vai BI Analyst giải quyết bài toán theo dõi doanh thu, giữ chân khách hàng và vận chuyển giao nhận. Thách thức lớn nhất là dữ liệu có nhiều bảng 1-nhiều như `order_items`, `payments`, `reviews` — nếu JOIN bừa sẽ bị nhân bản doanh thu (fan-out). Em giải quyết bằng cách tách Data Grain rõ ràng trong MySQL Views và thiết kế Star Schema với 2 bảng Fact dùng chung Dimension trong Power BI. Ngoài ra, em xử lý lỗi mốc thời gian `00:00:00` của ngày giao dự kiến bằng cách so sánh theo ngày lịch để không đánh dấu nhầm đơn giao trong ngày là trễ, từ đó phân tích chính xác tác động của giao hàng trễ đến điểm đánh giá 1–2 sao."*
+  *"Trong dự án này, em đóng vai BI Analyst giải quyết bài toán theo dõi doanh thu, giữ chân khách hàng và vận chuyển giao nhận trên 99.441 đơn hàng (13,22 triệu BRL GMV). Thách thức kỹ thuật lớn nhất là dữ liệu có nhiều bảng 1-nhiều như `order_items`, `payments`, `reviews` — nếu JOIN trực tiếp sẽ bị nhân bản doanh thu (fan-out). Em giải quyết bằng cách kiểm soát Data Grain trong MySQL Views và thiết kế Star Schema với 2 bảng Fact dùng chung Dimension. Ngoài ra, em xử lý lỗi mốc `00:00:00` của ngày giao dự kiến bằng cách so sánh theo ngày lịch, và dùng kiểm định Mann-Whitney U để chứng minh giao trễ kéo tỷ lệ đánh giá 1–2 sao lên 62,41%, đồng thời phát hiện tỷ lệ khách quay lại toàn sàn chỉ đạt 3,00%."*
 
 ---
 
 ## 3. Bộ câu hỏi phỏng vấn cốt lõi & Hướng trả lời chuẩn
 
 1. **`customer_id` và `customer_unique_id` khác nhau thế nào?**
-   - Trong Olist, mỗi đơn hàng sinh ra một `customer_id` mới, còn `customer_unique_id` mới là mã định danh duy nhất của khách hàng. Nếu đếm `customer_id` để tính Repeat Purchase Rate sẽ luôn ra 0%.
+   - Trong Olist, mỗi đơn hàng sinh ra một `customer_id` mới, còn `customer_unique_id` mới là mã định danh duy nhất của khách hàng. Nếu đếm `customer_id` để tính Repeat Purchase Rate sẽ ra 0%, còn dùng `customer_unique_id` cho ra kết quả chính xác là **3,00%** (2.801 / 93.358 khách hàng).
 2. **Tại sao không tính Lợi nhuận (Profit) trong dự án này?**
-   - Vì dataset chỉ có giá bán (`price`) và phí ship (`freight_value`), không có giá vốn (COGS) hay chi phí marketing. Tự giả định chi phí là thiếu căn cứ nên em tách bạch **GMV**, **Freight** và **Payment Value**.
+   - Vì dataset chỉ có giá bán (`price`) và phí ship (`freight_value`), không có giá vốn (COGS) hay chi phí marketing. Tự giả định chi phí là thiếu căn cứ nên em tách bạch **GMV (13,22M BRL)**, **Freight (2,20M BRL)** và **Payment Value**.
 3. **Bạn tránh tính trùng doanh thu khi JOIN như thế nào?**
    - Xác định Data Grain trước khi JOIN; aggregate về cùng grain (`order_id`) bằng CTE trước khi nối các bảng khác nhau, và trong Power BI dùng Star Schema với quan hệ 1-nhiều một chiều thay vì nối trực tiếp hai bảng Fact.
-4. **Tại sao cần dùng cả Python, MySQL, Excel và Power BI?**
-   - Python mạnh về làm sạch, xử lý ngoại lệ, log tự động và EDA thống kê; MySQL lưu trữ quan hệ, kiểm soát ràng buộc và truy vấn tập trung; Power BI tối ưu cho Star Schema, DAX và tương tác; Excel dùng để kiểm tra chéo (KPI Reconciliation) độc lập.
+4. **Insight quan trọng nhất bạn rút ra là gì và bạn đề xuất gì?**
+   - Tỷ lệ đánh giá tiêu cực ở đơn giao trễ là **62,41%** (so với **9,28%** đúng hạn), đặc biệt tại các bang xa như **AL (21,41% trễ)**. Em đề xuất thiết lập cảnh báo SLA khâu bàn giao vận chuyển (`> 48h`) và hiệu chỉnh ngày dự kiến giao sát thực tế hơn.
