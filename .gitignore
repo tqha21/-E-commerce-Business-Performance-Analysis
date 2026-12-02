@@ -1,0 +1,28 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables & secrets
+.env
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Raw & large data files (do not push raw Kaggle CSVs to GitHub)
+data/raw/*.csv
+data/cleaned/*.csv
+data/processed/*.csv
+data/rejected/*.csv
+
+# Logs
+logs/*.log
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+*.tmp
